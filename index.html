@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Painel</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <aside class="menu">
+    <h2>Painel Admin</h2>
+
+    <button onclick="openPage('users')">Usuários</button>
+    <button onclick="openPage('cats')">Categorias</button>
+    <button onclick="openPage('posts')">Notícias</button>
+  </aside>
+
+  <main class="main">
+
+    <section class="box" id="users">
+
+      <h1>Usuários</h1>
+      <p>Controle dos usuários cadastrados.</p>
+
+      <input type="text" id="userName" placeholder="Nome">
+      <input type="email" id="userEmail" placeholder="Email">
+
+      <button class="btn green" onclick="saveUser()">
+        Adicionar
+      </button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody id="userTable"></tbody>
+      </table>
+
+    </section>
+
+    <div class="box hide" id="cats">
+
+      <h1>Categorias</h1>
+
+      <input type="text" id="catName" placeholder="Nova categoria">
+
+      <button class="btn green" onclick="addCategoria()">
+        Salvar
+      </button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Categoria</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody id="catTable"></tbody>
+      </table>
+
+    </div>
+
+    <div id="posts" class="box hide">
+
+      <h1>Publicações</h1>
+
+      <input type="text" id="titulo" placeholder="Título">
+      <input type="text" id="autor" placeholder="Autor">
+      <input type="date" id="data">
+
+      <textarea id="texto" placeholder="Digite algo..."></textarea>
+
+      <button class="btn green" onclick="savePost()">
+        Publicar
+      </button>
+
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>Data</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody id="postTable"></tbody>
+      </table>
+
+    </div>
+
+  </main>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
